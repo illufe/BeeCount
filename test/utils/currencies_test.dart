@@ -4,8 +4,8 @@ import 'package:beecount/utils/currencies.dart';
 void main() {
   group('currencies 全量 ISO 4217', () {
     test('覆盖全部币种且含 issue#273 请求的 KES/XAF/XOF', () {
-      expect(kCurrencyCodes.length, 151);
-      expect(kCurrencyCodes, containsAll(['KES', 'XAF', 'XOF']));
+      expect(kCurrencyCodes.length, 152);
+      expect(kCurrencyCodes, containsAll(['KES', 'XAF', 'XOF', 'XAU']));
       // 原有主流币种仍在
       expect(kCurrencyCodes, containsAll(['CNY', 'USD', 'EUR', 'JPY', 'GBP']));
     });
@@ -26,7 +26,13 @@ void main() {
       expect(getCurrencySymbol('CNY'), '¥');
       expect(getCurrencySymbol('KES'), 'KSh');
       expect(getCurrencySymbol('BWP'), 'BWP'); // 无专属符号,回退 code
+      expect(getCurrencySymbol('XAU'), 'XAU');
       expect(getCurrencySymbol('ZZZ'), 'ZZZ'); // 未知回退 code
+    });
+
+    test('XAU uses troy-ounce native unit', () {
+      expect(xauToGrams(gramsToXau(80)), closeTo(80, 1e-9));
+      expect(xauToGrams(1), closeTo(31.1034768, 1e-9));
     });
   });
 }

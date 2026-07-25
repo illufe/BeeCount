@@ -3050,6 +3050,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currencyCNY => 'Chinese Yuan';
 
   @override
+  String get currencyXAU => 'Gold (troy ounce)';
+
+  @override
   String get currencyUSD => 'US Dollar';
 
   @override

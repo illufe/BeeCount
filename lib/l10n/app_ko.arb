@@ -941,6 +941,7 @@
   "updateNotificationGuideStep3": "알림 권한을 활성화하세요",
   "updateNotificationGuideInfo": "알림이 없어도 다운로드는 백그라운드에서 정상적으로 계속됩니다",
   "currencyCNY": "중국 위안",
+  "currencyXAU": "금 (트로이 온스)",
   "currencyUSD": "미국 달러",
   "currencyEUR": "유로",
   "currencyJPY": "일본 엔",

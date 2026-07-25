@@ -5780,6 +5780,12 @@ abstract class AppLocalizations {
   /// **'Chinese Yuan'**
   String get currencyCNY;
 
+  /// No description provided for @currencyXAU.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold (troy ounce)'**
+  String get currencyXAU;
+
   /// No description provided for @currencyUSD.
   ///
   /// In en, this message translates to:

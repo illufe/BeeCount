@@ -1955,6 +1955,13 @@ class _AccountCard extends ConsumerWidget {
                   color: textColor,
                 ),
               ),
+              if (account.currency.toUpperCase() == 'XAU') ...[
+                SizedBox(height: 2.0.scaled(context, ref)),
+                Text(
+                  '${xauToGrams(displayValue).toStringAsFixed(2)} g',
+                  style: TextStyle(fontSize: 11, color: labelColor),
+                ),
+              ],
             ],
           ),
         ),
@@ -2279,4 +2286,3 @@ class _BeeAssetsHeaderEntry extends StatelessWidget {
     );
   }
 }
-

@@ -1323,6 +1323,7 @@
   "updateNotificationGuideStep3": "Enable notification permissions",
   "updateNotificationGuideInfo": "Downloads will continue normally in the background even without notifications",
   "currencyCNY": "Chinese Yuan",
+  "currencyXAU": "Gold (troy ounce)",
   "currencyUSD": "US Dollar",
   "currencyEUR": "Euro",
   "currencyJPY": "Japanese Yen",

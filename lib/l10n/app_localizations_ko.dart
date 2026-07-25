@@ -3050,6 +3050,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get currencyCNY => '중국 위안';
 
   @override
+  String get currencyXAU => '금 (트로이 온스)';
+
+  @override
   String get currencyUSD => '미국 달러';
 
   @override

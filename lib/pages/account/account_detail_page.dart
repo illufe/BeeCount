@@ -389,18 +389,35 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
               SizedBox(height: 6.0.scaled(context, ref)),
               // 金额
               statsAsync.when(
-                data: (stats) => AmountText(
-                  value: isLiability ? stats.balance.abs() : stats.balance,
-                  signed: false,
-                  showCurrency: true,
-                  useCompactFormat: ref.watch(compactAmountProvider),
-                  currencyCode: currencyCode,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: BeeTokens.textPrimary(context),
-                  ),
-                ),
+                data: (stats) {
+                  final displayValue = isLiability ? stats.balance.abs() : stats.balance;
+                  return Column(
+                    children: [
+                      AmountText(
+                        value: displayValue,
+                        signed: false,
+                        showCurrency: true,
+                        useCompactFormat: ref.watch(compactAmountProvider),
+                        currencyCode: currencyCode,
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: BeeTokens.textPrimary(context),
+                        ),
+                      ),
+                      if (currencyCode.toUpperCase() == 'XAU') ...[
+                        SizedBox(height: 2.0.scaled(context, ref)),
+                        Text(
+                          '${xauToGrams(displayValue).toStringAsFixed(2)} g',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: BeeTokens.textSecondary(context),
+                          ),
+                        ),
+                      ],
+                    ],
+                  );
+                },
                 loading: () => SizedBox(
                   height: 36.0.scaled(context, ref),
                   child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
