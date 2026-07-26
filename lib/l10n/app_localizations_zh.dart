@@ -3083,6 +3083,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get currencyCNY => '人民币';
 
   @override
+  String get currencyXAU => '黄金（金衡盎司）';
+
+  @override
   String get currencyUSD => '美元';
 
   @override
@@ -10439,6 +10442,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get currencyCNY => '人民幣';
+
+  @override
+  String get currencyXAU => '黃金（金衡盎司）';
 
   @override
   String get currencyUSD => '美元';

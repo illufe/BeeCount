@@ -7,8 +7,15 @@ class CurrencyInfo {
   const CurrencyInfo(this.code, this.name);
 }
 
+/// XAU uses the troy ounce as its native unit.
+const double kGramsPerXau = 31.1034768;
+
+double xauToGrams(double xau) => xau * kGramsPerXau;
+
+double gramsToXau(double grams) => grams / kGramsPerXau;
+
 /// 货币定义：code + symbol + 英文名（单一数据源）。
-/// 英文名来自 ISO 4217 / 汇率源（fawaz currency-api,覆盖全部 151 币),作为
+/// 英文名来自 ISO 4217 / 汇率源（fawaz currency-api 覆盖的法定币种）,作为
 /// 长尾币种的兜底显示名;主流币种另有本地化名覆盖(见 [_buildNameMap])。
 /// symbol 长尾币种回退为 code。
 class _Cur {
@@ -119,6 +126,8 @@ const List<_Cur> _kCurrencyDefs = [
   _Cur('AWG', 'AWG', 'Aruban or Dutch Guilder'),
   _Cur('ANG', 'ANG', 'Dutch Guilder'),
   _Cur('BMD', 'BMD', 'Bermudian Dollar'),
+  // preciousMetals
+  _Cur('XAU', 'XAU', 'Gold (troy ounce)'),
   // southAmerica
   _Cur('BRL', 'R\$', 'Brazilian Real'),
   _Cur('ARS', '\$', 'Argentine Peso'),
@@ -411,5 +420,6 @@ Map<String, String> _buildNameMap(BuildContext context) {
     'SZL': l10n.currencySZL,
     'MGA': l10n.currencyMGA,
     'MRU': l10n.currencyMRU,
+    'XAU': l10n.currencyXAU,
   };
 }
